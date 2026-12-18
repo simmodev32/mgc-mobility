@@ -6,7 +6,7 @@
   import TimePicker from '$lib/components/TimePicker.svelte';
 
   let copyRef = $state(null);
-  let panelRef = $state(null);
+  let barRef = $state(null);
 
   // ── PANEL STATE ──
   let selectedVehicle = $state(null);
@@ -169,7 +169,7 @@
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' }
     )
-    .fromTo(panelRef,
+    .fromTo(barRef,
       { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
       '-=0.4'
@@ -180,88 +180,146 @@
 <!-- ══════════════════════════════════════════ -->
 <!-- HERO                                       -->
 <!-- ══════════════════════════════════════════ -->
-<!-- ══════════════════════════════════════════ -->
-<!-- HERO                                       -->
-<!-- ══════════════════════════════════════════ -->
-<section class="hero" id="home">
+<section class="hero tone-dark" id="home">
 
-  <div class="hero-image-wrap">
-    <div class="hero-bg">
-      <div class="hero-grid"></div>
-    </div>
+  <div class="hero-bg"></div>
+  <div class="hero-bg-blur"></div>
 
-    <div class="hero-content">
+  <div class="hero-content">
 
-      <!-- Left: Copy -->
-      <div class="hero-copy" bind:this={copyRef}>
-        <h1 class="hero-heading">
-          Smooth Roads<br>
-          Start With the<br>
-          <span class="accent">Right Ride.</span>
-        </h1>
-        <p class="hero-sub">
-          Comfortable vehicles, transparent pricing, unmatched service — from booking to key return.
-        </p>
-        <div class="hero-actions">
-          <a href="#fleet" class="btn-primary">Browse Fleet</a>
-          <a href="#contact" class="btn-ghost">Make Enquiry</a>
+    <!-- Left: Copy -->
+    <div class="hero-copy" bind:this={copyRef}>
+      <h1 class="hero-heading">
+        Explore<br>
+        <span class="accent">Trinidad &amp; Tobago</span><br>
+        with Confidence.
+      </h1>
+      <p class="hero-sub">
+        Premium car rental for travellers, business visitors and locals.
+      </p>
+
+      <div class="hero-values">
+        <div class="hero-value">
+          <span class="hv-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </span>
+          <span class="hv-label">Privacy</span>
+        </div>
+
+        <div class="hv-divider"></div>
+
+        <div class="hero-value">
+          <span class="hv-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 11V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5"/>
+              <path d="M3 11h18l-1.2 7.2a2 2 0 0 1-2 1.8H6.2a2 2 0 0 1-2-1.8L3 11z"/>
+              <path d="M7 20v1M17 20v1"/>
+            </svg>
+          </span>
+          <span class="hv-label">Comfort</span>
+        </div>
+
+        <div class="hv-divider"></div>
+
+        <div class="hero-value">
+          <span class="hv-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <span class="hv-label">Reliability</span>
         </div>
       </div>
-
-      <!-- Right: Booking Panel -->
-      <div class="hero-panel" bind:this={panelRef}>
-        <div class="panel-label">Book a Vehicle</div>
-
-        <!-- Vehicle selector — kept as working div from original -->
-        <div class="search-field vehicle-field" role="button" tabindex="0"
-          onclick={openVehicleModal}
-          onkeydown={(e) => e.key === 'Enter' && openVehicleModal()}
-        >
-          <label>Vehicle</label>
-          {#if selectedVehicle}
-            <div class="selected-vehicle">
-              <span class="sv-name">{selectedVehicle.name}</span>
-              <span class="sv-price">TTD {selectedVehicle.pricePerDay}/day</span>
-            </div>
-          {:else}
-            <span class="field-placeholder">Select vehicle</span>
-          {/if}
-        </div>
-
-        <div class="panel-divider"></div>
-
-        <div class="panel-row">
-          <div class="panel-field-wrap">
-            <DatePicker label="Pickup Date" bind:value={pickupDate} />
-          </div>
-          <div class="panel-field-wrap">
-            <TimePicker label="Pickup Time" bind:value={pickupTime} />
-          </div>
-        </div>
-
-        <div class="panel-divider"></div>
-
-        <div class="panel-row">
-          <div class="panel-field-wrap">
-            <DatePicker label="Return Date" bind:value={returnDate} />
-          </div>
-          <div class="panel-field-wrap">
-            <TimePicker label="Return Time" bind:value={returnTime} />
-          </div>
-        </div>
-
-        <div class="panel-divider"></div>
-
-        <button
-          class="panel-btn"
-          disabled={!panelComplete}
-          onclick={openBookingModal}
-        >
-          Book Now
-        </button>
-      </div>
-
     </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- BOOKING BAR — docked inside the hero         -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="booking-bar-dock">
+  <div class="booking-bar" bind:this={barRef} id="booking-bar">
+
+    <div class="bb-label on-gold">
+      <span class="bb-label-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+          <path d="M3 16a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+          <circle cx="7.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="16.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="bb-label-text">Book Your<br>Rental</span>
+    </div>
+
+    <!-- Vehicle -->
+    <button
+      type="button"
+      class="bb-field bb-vehicle"
+      onclick={openVehicleModal}
+    >
+      <span class="bb-field-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+          <path d="M3 16a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+        </svg>
+        Vehicle
+      </span>
+      <span class="bb-field-value" class:placeholder={!selectedVehicle}>
+        {selectedVehicle ? selectedVehicle.name : 'Select'}
+      </span>
+    </button>
+
+    <div class="bb-divider"></div>
+
+    <!-- Pick-up -->
+    <div class="bb-field bb-group">
+      <span class="bb-field-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Pick-up
+      </span>
+      <div class="bb-group-inputs">
+        <DatePicker label="Date" bind:value={pickupDate} />
+        <div class="bb-inner-divider"></div>
+        <TimePicker label="Time" bind:value={pickupTime} />
+      </div>
+    </div>
+
+    <div class="bb-divider"></div>
+
+    <!-- Return -->
+    <div class="bb-field bb-group">
+      <span class="bb-field-label">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Return
+      </span>
+      <div class="bb-group-inputs">
+        <DatePicker label="Date" bind:value={returnDate} />
+        <div class="bb-inner-divider"></div>
+        <TimePicker label="Time" bind:value={returnTime} />
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="bb-cta"
+      disabled={!panelComplete}
+      onclick={openBookingModal}
+    >
+      Book Now
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </button>
+
+  </div>
   </div>
 
 </section>
@@ -314,8 +372,14 @@
 <!-- BOOKING SUMMARY MODAL                      -->
 <!-- ══════════════════════════════════════════ -->
 {#if showBookingModal}
-  <div class="modal-backdrop" onclick={handleBackdrop} role="dialog" aria-modal="true">
-    <div class="modal booking-modal">
+  <div class="modal-backdrop booking-backdrop" onclick={handleBackdrop} role="dialog" aria-modal="true">
+    <div class="booking-sheet">
+
+      <button class="modal-close sheet-close" onclick={closeBookingModal}>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
 
       {#if submitStatus === 'success'}
         <div class="booking-success">
@@ -328,18 +392,6 @@
         </div>
 
       {:else}
-        <div class="modal-header">
-          <div>
-            <div class="modal-eyebrow">Review & Confirm</div>
-            <h2 class="modal-title">Booking Summary</h2>
-          </div>
-          <button class="modal-close" onclick={closeBookingModal}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M18 6 6 18M6 6l12 12"/>
-            </svg>
-          </button>
-        </div>
-
         <div class="booking-body">
 
           <div class="booking-summary">
@@ -467,234 +519,265 @@
 <style>
   /* ══ HERO ══ */
   .hero {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    overflow: hidden;
-  }
-
-  .hero-image-wrap {
     position: relative;
     width: 100%;
     min-height: 100vh;
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
   }
 
   .hero-bg {
     position: absolute;
     inset: 0;
-    background: #0A0A0A;
+    background:
+      linear-gradient(100deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.75) 45%, rgba(10,10,10,0.35) 100%),
+      radial-gradient(ellipse 60% 60% at 80% 30%, rgba(253,184,20,0.08) 0%, transparent 60%),
+      url('/images/fleet/vezel25.webp') center 35% / cover no-repeat,
+      var(--black);
     z-index: 0;
   }
 
-  .hero-grid {
+  /* Blurred layer on top of the sharp image, masked to fade out from centre to the right */
+  .hero-bg-blur {
     position: absolute;
-    inset: 0;
+    inset: -12px;
     background-image:
-      linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
-    background-size: 32px 32px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 70%, #000 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 50% 50% at 45% 53%, #000 30%, transparent 75%);
+      linear-gradient(100deg, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.75) 45%, rgba(10,10,10,0.35) 100%),
+      radial-gradient(ellipse 60% 60% at 80% 30%, rgba(253,184,20,0.08) 0%, transparent 60%),
+      url('/images/fleet/vezel25.webp');
+    background-position: center, center, center 35%;
+    background-size: cover, cover, cover;
+    background-repeat: no-repeat;
+    filter: blur(0.75px);
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 60%);
+    mask-image: linear-gradient(to right, #000 0%, #000 35%, transparent 60%);
+    z-index: 1;
+  }
+
+  /* Stronger left-side darkening on desktop/tablet, where the copy sits over the image */
+  @media (min-width: 481px) {
+    .hero-bg,
+    .hero-bg-blur {
+      background-image:
+        linear-gradient(100deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.9) 30%, rgba(10,10,10,0.75) 55%, rgba(10,10,10,0.35) 100%),
+        radial-gradient(ellipse 60% 60% at 80% 30%, rgba(253,184,20,0.08) 0%, transparent 60%),
+        url('/images/fleet/vezel25.webp');
+    }
+    .hero-bg {
+      background-position: center, center, center 35%;
+      background-size: cover, cover, cover;
+      background-repeat: no-repeat;
+    }
   }
 
   .hero-content {
     position: relative;
     z-index: 2;
-    display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 5vw;
+    flex: 1;
+    display: flex;
     align-items: center;
     width: 100%;
     padding: 0 10vw;
     padding-top: 72px;
-    padding-bottom: 4rem;
+    min-height: 0;
   }
 
   /* ── COPY ── */
   .hero-copy { max-width: 560px; }
 
   .hero-heading {
-    font-family: "Atkinson Hyperlegible Next", sans-serif;
-    font-size: clamp(2.8rem, 5vw, 5.5rem);
-    line-height: 1.05;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+    line-height: 1.08;
     color: #ffffff;
     margin-bottom: 1.4rem;
   }
   .hero-heading .accent { color: var(--gold); }
 
   .hero-sub {
-    font-size: 1rem;
+    font-size: 1.05rem;
     line-height: 1.7;
-    color: rgba(255,255,255,0.6);
-    max-width: 400px;
-    margin-bottom: 2rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
   }
 
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
-
-  .btn-primary {
-    display: inline-flex;
+  /* ── BRAND VALUES ── */
+  .hero-values {
+    display: flex;
     align-items: center;
-    background: var(--gold);
-    color: var(--black);
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.85rem 1.8rem;
-    border-radius: 4px;
-    transition: background 0.2s;
+    gap: 1.4rem;
+    flex-wrap: wrap;
   }
-  .btn-primary:hover { background: var(--gold-dim); }
 
-  .btn-ghost {
-    display: inline-flex;
+  .hero-value {
+    display: flex;
     align-items: center;
-    background: transparent;
-    color: #ffffff;
-    font-family: var(--font-display);
-    font-size: 0.82rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    padding: 0.85rem 1.8rem;
-    border-radius: 4px;
-    border: 1px solid rgba(255,255,255,0.3);
-    transition: border-color 0.2s;
-  }
-  .btn-ghost:hover { border-color: #ffffff; }
-
-  /* ── BOOKING PANEL ── */
-  .hero-panel {
-    background: rgba(17,17,17,0.92);
-    border: 1.4px solid var(--gold);
-    border-radius: 8px;
-    padding: 2rem 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    width: 100%;
+    gap: 0.6rem;
   }
 
-  .panel-label {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.2rem;
-  }
-
-  .search-field.vehicle-field {
-    cursor: pointer;
-    padding: 0.75rem 1rem;
-    transition: opacity 0.15s;
-    background: transparent;
-    border: none;
-    width: 100%;
-    text-align: left;
-    border-top: 1px solid rgba(255,255,255,0.06);
-    border-right: 1px solid rgba(255,255,255,0.06);
-    border-left: 1px solid rgba(255,255,255,0.06);
-    border-top-right-radius: 5px;
-    border-top-left-radius: 5px;
-
-  }
-  .search-field.vehicle-field:hover { 
-   background: rgba(131, 94, 14, 0.1); 
-   }
-  
-
-  .search-field.vehicle-field label {
-    font-size: 0.6rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 0.3rem;
-    pointer-events: none;
-    
-  }
-
-  .selected-vehicle {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    
-  }
-  .sv-name {
-    font-size: 0.9rem;
-    color: #ffffff;
-    font-family: var(--font-body);
-  }
-  .sv-price {
-    font-size: 0.72rem;
-    color: var(--gold);
-  }
-
-  .field-placeholder {
-    font-size: 0.9rem;
-    color: var(--muted);
-    font-family: var(--font-body);
-  }
-
-  .panel-divider {
-    height: 1px;
-    background: rgba(255,255,255,0.06);
-  }
-
-  .panel-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .panel-field-wrap {
-    display: flex;
-    flex-direction: column;
-  }
-  .panel-field-wrap:first-child {
-    border-right: 1px solid rgba(255,255,255,0.06);
-    border-left: 1px solid rgba(255,255,255,0.06);
-
-  }
-
-    .panel-field-wrap:last-child {
-      border-right: 1px solid rgba(255,255,255,0.06);
-
-    }
-
-  .panel-btn {
+  .hv-icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .hv-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
+  .hv-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--gold);
+    opacity: 0.4;
+    transform: skewX(-18deg);
+  }
+
+
+  /* ══ BOOKING BAR ══ */
+  .booking-bar-dock {
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
     width: 100%;
+    padding: 0 16px 40px;
+  }
+
+  .booking-bar {
+    position: relative;
+    margin: 0 auto;
+    max-width: 1200px;
+    width: 100%;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 60px rgba(10,10,10,0.35);
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .bb-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--gold);
+    padding: 0 1.75rem;
+    flex-shrink: 0;
+  }
+
+  .bb-label-icon {
+    display: flex;
+    color: var(--black);
+  }
+
+  .bb-label-text {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    line-height: 1.2;
+    color: var(--black);
+    white-space: nowrap;
+  }
+
+  .bb-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.9rem 1.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    transition: background 0.15s;
+  }
+  .bb-field:hover { background: var(--off-white); }
+
+  .bb-group {
+    cursor: default;
+  }
+  .bb-group:hover { background: transparent; }
+
+  .bb-field-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .bb-field-label svg { color: var(--gold-dim); flex-shrink: 0; }
+
+  .bb-field-value {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .bb-field-value.placeholder {
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .bb-group-inputs {
+    display: flex;
+    align-items: stretch;
+    margin: 0 -1.5rem -0.9rem;
+  }
+
+  .bb-inner-divider {
+    width: 1px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+
+  .bb-divider {
+    width: 1px;
+    background: var(--line);
+    flex-shrink: 0;
+    margin: 0.75rem 0;
+  }
+
+  .bb-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
     background: var(--gold);
     color: var(--black);
     font-family: var(--font-display);
     font-size: 0.85rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    padding: 0.9rem;
+    padding: 0 2rem;
     border: none;
-    border-top-left-radius: 0px;
-    border-top-right-radius: 0px;
-    border-bottom-left-radius: 5px;
-    border-bottom-right-radius: 5px;
-
-
     cursor: pointer;
     transition: background 0.2s, opacity 0.2s;
   }
-  .panel-btn:hover:not(:disabled) { background: var(--gold-dim); }
-  .panel-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .bb-cta:hover:not(:disabled) { background: var(--gold-dim); }
+  .bb-cta:disabled { opacity: 0.35; cursor: not-allowed; }
 
   /* ══ MODAL SHARED ══ */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
+    background: rgba(0,0,0,0.9);
     backdrop-filter: blur(4px);
     z-index: 9999;
     display: flex;
@@ -836,16 +919,36 @@
   }
 
   /* ══ BOOKING MODAL ══ */
-  .booking-modal { max-width: 860px; }
+  .booking-backdrop {
+    align-items: flex-end;
+  }
+
+  .booking-sheet {
+    position: relative;
+    background: #111111;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 1200px;
+    max-height: 62vh;
+    overflow-y: auto;
+  }
+
+  .sheet-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    background: #111111;
+  }
 
   .booking-body {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 1.3fr;
     gap: 0;
   }
 
   .booking-summary {
-    padding: 2rem;
+    padding: 1.75rem 2rem;
     border-right: 1px solid rgba(255,255,255,0.06);
   }
 
@@ -936,10 +1039,10 @@
   }
 
   .booking-form {
-    padding: 2rem;
+    padding: 1.75rem 3rem 1.75rem 2rem;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .form-section-title {
@@ -1121,95 +1224,72 @@
 
   /* ══ RESPONSIVE ══ */
 
-  /* Tablet — stack copy above panel */
+  /* Tablet — booking bar wraps */
   @media (max-width: 1024px) {
     .hero-content {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
       padding: calc(72px + 2rem) 5vw 3rem;
-      align-items: start;
     }
 
     .hero-copy { max-width: 100%; }
     .hero-sub { max-width: 100%; }
 
-    .hero-panel {
-      border: 1px solid var(--gold);
-      border-top: 3px solid var(--gold);
-      border-radius: 8px;
+    .booking-bar-dock { padding: 0 16px 28px; }
+
+    .booking-bar {
+      flex-wrap: wrap;
     }
 
-    .panel-row { grid-template-columns: 1fr 1fr; }
-
-    .panel-divider { background: rgba(255,255,255,0.08); }
-
-    .panel-field-wrap:first-child {
-      border-left: none;
-      border-right: 1px solid rgba(255,255,255,0.08);
+    .bb-label {
+      width: 100%;
+      padding: 1rem 1.5rem;
     }
-    .panel-field-wrap:last-child {
-      border-right: none;
+
+    .bb-vehicle { width: 100%; }
+
+    .bb-group {
+      width: 50%;
     }
+
+    .bb-divider { display: none; }
+
+    .bb-cta {
+      width: 100%;
+      padding: 1.1rem;
+    }
+
+    .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
 
     .booking-body { grid-template-columns: 1fr; }
     .booking-summary {
       border-right: none;
       border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2.75rem;
     }
-    .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
+    .booking-form { padding-right: 2rem; }
   }
 
   /* Phone — 480px and below */
   @media (max-width: 480px) {
-    .hero-image-wrap { min-height: auto; }
-
-    .hero-grid {
-      -webkit-mask-image: radial-gradient(ellipse 50% 50% at 60% 30%, #000 40%, transparent 75%);
-      mask-image: radial-gradient(ellipse 70% 25% at 50% 28%, #000 50%, transparent 75%);
-    }
-
     .hero-content {
       padding: calc(72px + 1.5rem) 1.25rem 2rem;
       gap: 2rem;
-      margin-top: 3rem;
-      align-items: center;
     }
 
     .hero-heading {
-      font-size: clamp(2.2rem, 9vw, 2.8rem);
-      line-height: 1.1;
-      text-align: center;
+      font-size: clamp(2.1rem, 9vw, 2.6rem);
+      line-height: 1.12;
     }
 
-    .hero-sub { 
-      font-size: 0.9rem; 
-      text-align: center;
-    }
+    .hero-sub { font-size: 0.9rem; }
 
-    .hero-actions {
-      flex-direction: column;
-      gap: 0.75rem;
-    }
+    .hero-values { gap: 1rem; }
+    .hv-label { font-size: 0.78rem; }
 
-    .btn-primary,
-    .btn-ghost {
-      width: 100%;
-      justify-content: center;
-      padding: 0.9rem 1rem;
-      display: none
-    }
+    .booking-bar-dock { padding: 0 16px 20px; }
 
-    .btn-ghost {
-      display: none;
-    }
-    .hero-panel {
-      padding: 1.25rem;
-      margin-top: 1rem;
-    }
+    .bb-group { width: 100%; }
 
-    .panel-label { font-size: 1.2rem; margin-bottom: 1.4rem; }
-
-    .panel-btn { padding: 0.85rem; font-size: 1rem; }
+    .bb-group-inputs { flex-direction: row; }
 
     /* Modals slide up from bottom on phone */
     .modal-backdrop {
@@ -1221,6 +1301,13 @@
       max-height: 92vh;
     }
     .modal-header { padding: 1.5rem 1.25rem 1rem; }
+
+    .booking-sheet {
+      border-radius: 16px 16px 0 0;
+      max-height: 92vh;
+      max-width: 100%;
+    }
+    .sheet-close { top: 0.85rem; right: 0.85rem; }
 
     /* Vehicle grid single column */
     .vehicle-grid {
@@ -1235,6 +1322,7 @@
       padding: 1.25rem;
       border-right: none;
       border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-top: 2.75rem;
     }
     .booking-form { padding: 1.25rem; }
 

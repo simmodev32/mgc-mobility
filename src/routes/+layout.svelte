@@ -1,4 +1,6 @@
 <script>
+  import '../app.css';
+
   let { children } = $props();
 </script>
 
@@ -32,6 +34,16 @@
     --border:    rgba(253,184,20,0.18);
     --font-display: "Cal Sans", sans-serif;
     --font-body:    "DM Sans", sans-serif;
+
+    /* Light-section tokens — sections pick their palette via a tone ("dark" | "light"), not hardcoded colours */
+    --off-white: #F6F6F4;
+    --ink:       #0A0A0A;
+    --ink-muted: #5C5C5C;
+    --line:      #E6E6E3;
+
+    --radius-lg:   16px;
+    --radius-sm:   10px;
+    --radius-pill: 999px;
   }
 
   :global(*, *::before, *::after) {

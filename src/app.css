@@ -1,0 +1,33 @@
+/*
+  Tone utilities — a section opts into the dark or light palette by adding
+  .tone-dark or .tone-light, instead of each component hardcoding its own
+  background/text colours. Swapping the brand palette later only means
+  changing the tokens below (and in +layout.svelte), not every component.
+*/
+
+.tone-dark {
+  background: var(--black);
+  color: var(--white);
+  --tone-muted: var(--muted);
+  --tone-line: rgba(255, 255, 255, 0.08);
+  --tone-surface: var(--surface);
+  --tone-surface-2: var(--surface-2);
+}
+
+.tone-light {
+  background: var(--white);
+  color: var(--ink);
+  --tone-muted: var(--ink-muted);
+  --tone-line: var(--line);
+  --tone-surface: var(--off-white);
+  --tone-surface-2: #FFFFFF;
+}
+
+.tone-light.off-white {
+  background: var(--off-white);
+}
+
+/* Text sitting directly on a gold fill is always black, in either tone */
+.on-gold {
+  color: var(--black) !important;
+}

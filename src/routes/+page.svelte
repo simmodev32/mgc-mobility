@@ -3,6 +3,7 @@
   import Hero from '$lib/components/Hero.svelte';
   import About from '$lib/components/About.svelte';
   import Fleet from '$lib/components/Fleet.svelte';
+  import AirportVisitors from '$lib/components/AirportVisitors.svelte';
   // hidden until real content is supplied
   // import WhyUs from '$lib/components/WhyUs.svelte';
   // import Testimonials from '$lib/components/Testimonials.svelte';
@@ -14,6 +15,7 @@
 <Hero />
 <About />
 <Fleet />
+<AirportVisitors />
 <!-- hidden until real content is supplied -->
 <!-- <WhyUs /> -->
 <!-- <Testimonials /> -->

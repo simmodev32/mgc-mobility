@@ -155,7 +155,7 @@ function isPast(day) {
   .dp-trigger {
     background: transparent;
     border: none;
-    padding: 0.65rem 1rem;
+    padding: 0.9rem 1.5rem;
     cursor: pointer;
     width: 100%;
     text-align: left;
@@ -164,26 +164,27 @@ function isPast(day) {
     gap: 0.2rem;
     transition: background 0.15s;
   }
-  .dp-trigger:hover { background: rgba(253,184,20,0.06); }
+  .dp-trigger:hover { background: var(--off-white, rgba(253,184,20,0.06)); }
 
   .dp-label {
-    font-size: 0.6rem;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: #888888;
+    color: var(--ink-muted, #888888);
     white-space: nowrap;
   }
 
   .dp-value {
-    font-size: 0.85rem;
-    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink, #ffffff);
     font-family: var(--font-body);
   }
 
   .dp-placeholder {
-    font-size: 0.85rem;
-    color: #888888;
+    font-size: 0.9rem;
+    color: var(--ink-muted, #888888);
     font-family: var(--font-body);
   }
 
@@ -191,7 +192,7 @@ function isPast(day) {
   .dp-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.7);
+    background: rgba(0,0,0,0.9);
     backdrop-filter: blur(4px);
     z-index: 9999;
     display: flex;
