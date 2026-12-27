@@ -97,7 +97,7 @@ export async function POST(event) {
   const replyTo = cleanLine(email, 254);
 
   const mgcResult = await resend.emails.send({
-    from: 'MGC Bookings <onboarding@resend.dev>',
+    from: 'MGC Bookings <reservations.tt@mgcmobility.com>',
     to: BOOKING_EMAIL,
     reply_to: replyTo,
     subject,
@@ -145,7 +145,7 @@ export async function POST(event) {
   const customerSubject = cleanLine('Booking Request Received — MGC Mobility', 200);
 
   const customerResult = await resend.emails.send({
-    from: 'MGC Mobility <onboarding@resend.dev>',
+    from: 'MGC Mobility <reservations.tt@mgcmobility.com>',
     to: email,
     subject: customerSubject,
     html: `
