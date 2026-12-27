@@ -6,11 +6,19 @@
 // Matches the server-side validation in src/lib/server/booking.js (age < 25 is rejected).
 export const MIN_AGE = 25;
 
-// TODO client: confirm whether MGC requires a minimum years' licence history, and how many.
-export const MIN_LICENCE_YEARS = null;
+export const MIN_LICENCE_YEARS = 3;
 
-// TODO client: confirm the refundable security deposit amount in TTD.
-export const DEPOSIT_TTD = null;
+export const DEPOSIT_TTD = 2000;
+
+// Confirmed with MGC: deposit is handed back the same day, at vehicle return,
+// once the vehicle is inspected and found undamaged.
+export const DEPOSIT_REFUND_NOTE =
+  'Refunded in full on the day you return the vehicle, once it has been inspected and found undamaged. Deductions apply only for damage, missing fuel, or outstanding violations.';
+
+// Confirmed with MGC: every visitor driving on a non-Trinidad & Tobago licence
+// needs an International Driving Permit, with no exceptions by language/country.
+export const IDP_REQUIRED_NOTE =
+  "An International Driving Permit (IDP) is required for every visitor driving on a foreign (non-T&T) licence — this applies regardless of the licence's country of issue or language.";
 
 // Indicative TTD → USD conversion only, for international visitors sizing up a quote.
 // TTD has long traded in a narrow band versus USD; this is a round approximation,

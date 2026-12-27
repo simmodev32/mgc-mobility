@@ -3,7 +3,7 @@
      airport-visitor-rentals / corporate-rentals pages, so the list only
      needs to be kept in sync with rental-terms.js in one place. -->
 <script>
-  import { MIN_AGE, MIN_LICENCE_YEARS, DEPOSIT_TTD, PAYMENT_METHODS } from '$lib/data/rental-terms.js';
+  import { MIN_AGE, MIN_LICENCE_YEARS, DEPOSIT_TTD, DEPOSIT_REFUND_NOTE, PAYMENT_METHODS } from '$lib/data/rental-terms.js';
 </script>
 
 <div class="requirements">
@@ -26,11 +26,7 @@
       <div class="req-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       </div>
-      {#if MIN_LICENCE_YEARS}
-        More than {MIN_LICENCE_YEARS} years' licence history
-      {:else}
-        Valid licence history <!-- TODO client: confirm minimum years' licence history -->
-      {/if}
+      More than {MIN_LICENCE_YEARS} years' licence history
     </li>
     <li>
       <div class="req-icon">
@@ -38,15 +34,14 @@
       </div>
       Every driver approved by MGC and listed on the rental agreement
     </li>
-    <li>
+    <li class="req-multiline">
       <div class="req-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
       </div>
-      {#if DEPOSIT_TTD}
+      <span>
         Refundable security deposit of TT${DEPOSIT_TTD.toLocaleString()}
-      {:else}
-        Refundable security deposit <!-- TODO client: confirm deposit amount -->
-      {/if}
+        <span class="req-subnote">{DEPOSIT_REFUND_NOTE}</span>
+      </span>
     </li>
     <li>
       <div class="req-icon">
@@ -78,13 +73,15 @@
       </div>
       Payment accepted: {PAYMENT_METHODS}
     </li>
-    <li>
+    <li class="req-multiline">
       <div class="req-icon">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       </div>
-      Your booking is confirmed once MGC reviews your request and documents and
-      reaches out to you by phone or email — no payment is needed to confirm.
-      <!-- TODO client: refund timeframe, cancellation terms -->
+      <span>
+        Your booking is confirmed once MGC reviews your request and documents and
+        reaches out to you by phone or email — no payment is needed to confirm.
+      </span>
+      <!-- TODO client: cancellation terms -->
     </li>
   </ul>
 </div>
@@ -132,6 +129,20 @@
     justify-content: center;
     color: var(--gold-dim);
     flex-shrink: 0;
+  }
+
+  .req-multiline {
+    align-items: flex-start;
+  }
+  .req-multiline .req-icon {
+    margin-top: 0.1rem;
+  }
+
+  .req-subnote {
+    display: block;
+    font-size: 0.75rem;
+    opacity: 0.8;
+    margin-top: 0.2rem;
   }
 
   @media (max-width: 900px) {

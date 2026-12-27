@@ -4,6 +4,7 @@
   import FleetCard from '$lib/components/FleetCard.svelte';
   import RequirementsList from '$lib/components/RequirementsList.svelte';
   import { fleet } from '$lib/data/fleet.js';
+  import { MIN_AGE, MIN_LICENCE_YEARS, IDP_REQUIRED_NOTE } from '$lib/data/rental-terms.js';
 </script>
 
 <svelte:head>
@@ -23,8 +24,49 @@
       Foreign visitors must meet the same minimum age and driving licence requirements as local
       drivers.
     </p>
-    <!-- TODO client: airport collection details, foreign licence / IDP guidance -->
+    <!-- TODO client: airport collection details -->
     <a href="/#booking-bar" class="btn-primary">Browse the Fleet &amp; Book</a>
+  </div>
+</section>
+
+<section class="licence-section tone-light off-white">
+  <div class="how-inner">
+    <div class="section-eyebrow">Foreign Licence &amp; Driver Requirements</div>
+    <h2 class="section-heading">What we check before you drive</h2>
+    <div class="licence-grid">
+      <div class="licence-item">
+        <div class="licence-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
+        </div>
+        <div class="licence-title">Minimum Age {MIN_AGE}</div>
+        <p class="licence-text">Every driver, local or visiting, must be at least {MIN_AGE} years old.</p>
+      </div>
+      <div class="licence-item">
+        <div class="licence-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="licence-title">Licence History</div>
+        <p class="licence-text">Your driving licence — local or foreign — must show more than {MIN_LICENCE_YEARS} years' history.</p>
+      </div>
+      <div class="licence-item">
+        <div class="licence-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <div class="licence-title">International Driving Permit</div>
+        <p class="licence-text">{IDP_REQUIRED_NOTE}</p>
+      </div>
+      <div class="licence-item">
+        <div class="licence-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z"/></svg>
+        </div>
+        <div class="licence-title">MGC Approval</div>
+        <p class="licence-text">
+          Every foreign licence is reviewed by MGC alongside your other documents before a booking
+          is confirmed — every driver must be approved by MGC and listed on the rental agreement,
+          whether driving on a local or foreign licence.
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -137,8 +179,46 @@
     margin: 0 auto;
   }
 
-  .how-it-works, .fleet-strip {
+  .how-it-works, .fleet-strip, .licence-section {
     padding: 80px 10vw;
+  }
+
+  /* ══ LICENCE / FOREIGN DRIVER REQUIREMENTS ══ */
+  .licence-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .licence-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .licence-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(253,184,20,0.1);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-dim);
+  }
+
+  .licence-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .licence-text {
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
   }
 
   .section-eyebrow {
@@ -251,17 +331,19 @@
 
   /* ══ RESPONSIVE ══ */
   @media (max-width: 1024px) {
-    .page-hero, .how-it-works, .fleet-strip, .requirements-section, .page-cta {
+    .page-hero, .how-it-works, .fleet-strip, .requirements-section, .page-cta, .licence-section {
       padding-left: 5vw;
       padding-right: 5vw;
     }
     .steps { grid-template-columns: 1fr 1fr; }
     .fleet-grid { grid-template-columns: repeat(2, 1fr); }
+    .licence-grid { grid-template-columns: 1fr 1fr; }
   }
 
   @media (max-width: 480px) {
     .page-hero { padding-top: calc(72px + 2.5rem); padding-bottom: 3rem; }
     .steps { grid-template-columns: 1fr; }
     .fleet-grid { grid-template-columns: 1fr; }
+    .licence-grid { grid-template-columns: 1fr; }
   }
 </style>
