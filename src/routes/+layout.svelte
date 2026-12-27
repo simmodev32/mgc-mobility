@@ -5,16 +5,14 @@
 </script>
 
 <svelte:head>
-  <title>MGC Mobility | Elevating Every Journey</title>
-  <meta name="description" content="Premium car rental in Trinidad and Tobago. Choose your vehicle and send a booking request online." />
-
+  <!-- Title and description are per-page (see each +page.svelte) so every route gets a unique, single pair -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <!-- Exception: the hero heading uses Atkinson Hyperlegible Next, not Cal Sans — see Hero.svelte:519 -->
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
 
-  <meta name="theme-color" content="#0A0A0A0" />
+  <meta name="theme-color" content="#0A0A0A" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
 </svelte:head>
 

@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  import RequirementsList from '$lib/components/RequirementsList.svelte';
 
   gsap.registerPlugin(ScrollTrigger);
 
@@ -48,54 +49,17 @@
         </svg>
         1 (868) 396-1127
       </a>
+      <a href="https://wa.me/18683961127" class="btn-ghost">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.86L.057 23.215a.75.75 0 0 0 .916.933l5.503-1.44A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.716 9.716 0 0 1-4.953-1.354l-.355-.211-3.664.959.981-3.567-.231-.366A9.715 9.715 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+        </svg>
+        WhatsApp Us
+      </a>
     </div>
+    <p class="cta-intl-note">International travellers: WhatsApp is the easiest way to reach us from abroad.</p>
 
-    <div class="req-title">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-        <polyline points="14 2 14 8 20 8"/>
-      </svg>
-      Rental Requirements
-    </div>
-
-    <ul class="req-list">
-      <li>
-        <div class="req-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-        </div>
-        Valid Driver's Permit
-      </li>
-      <li>
-        <div class="req-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg>
-        </div>
-        National ID / Passport
-      </li>
-      <li>
-        <div class="req-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-        </div>
-        Proof of Address
-      </li>
-      <li>
-        <div class="req-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-        </div>
-        Employment / Business Verification
-      </li>
-      <li>
-        <div class="req-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        Security Deposit
-      </li>
-      <li>
-        <div class="req-icon">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        </div>
-        Payment to Confirm Booking
-      </li>
-    </ul>
+    <RequirementsList />
 
   </div>
 </section>
@@ -157,6 +121,12 @@
     justify-content: center;
     gap: 1rem;
     flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .cta-intl-note {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
     margin-bottom: 3.5rem;
   }
 
@@ -195,58 +165,8 @@
     border-color: var(--ink);
   }
 
-  /* ── REQUIREMENTS ── */
-  .req-title {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-    margin-bottom: 1.5rem;
-  }
-  .req-title svg { color: var(--gold-dim); }
-
-  .req-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem 1.5rem;
-    text-align: left;
-  }
-
-  .req-list li {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: 0.85rem;
-    color: var(--ink-muted);
-    padding: 0.5rem 0;
-  }
-
-  .req-icon {
-    width: 32px;
-    height: 32px;
-    background: rgba(253,184,20,0.1);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold-dim);
-    flex-shrink: 0;
-  }
-
   /* ── RESPONSIVE ── */
   @media (max-width: 900px) {
     .cta { padding: 90px 5vw; }
-    .req-list { grid-template-columns: 1fr 1fr; }
-  }
-
-  @media (max-width: 560px) {
-    .req-list { grid-template-columns: 1fr; }
   }
 </style>

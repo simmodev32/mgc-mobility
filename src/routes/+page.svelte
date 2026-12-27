@@ -11,6 +11,11 @@
   import Footer from '$lib/components/Footer.svelte';
 </script>
 
+<svelte:head>
+  <title>MGC Mobility | Elevating Every Journey</title>
+  <meta name="description" content="Premium car rental in Trinidad and Tobago. Choose your vehicle and send a booking request online." />
+</svelte:head>
+
 <Navbar />
 <Hero />
 <About />

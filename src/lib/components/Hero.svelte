@@ -4,6 +4,21 @@
   import { fleet } from '$lib/data/fleet.js';
   import DatePicker from '$lib/components/DatePicker.svelte';
   import TimePicker from '$lib/components/TimePicker.svelte';
+  import { selectedVehicleId } from '$lib/stores/booking.js';
+  import { toIndicativeUsd, TIMEZONE_LABEL } from '$lib/data/rental-terms.js';
+
+  // Common international dial codes for the booking form's country-code field,
+  // defaulting to Trinidad & Tobago (+1 868) since that's who most guests call from.
+  const DIAL_CODES = [
+    { code: '+1868', label: '+1 868 (Trinidad & Tobago)' },
+    { code: '+1',    label: '+1 (US/Canada)' },
+    { code: '+44',   label: '+44 (UK)' },
+    { code: '+1246', label: '+1 246 (Barbados)' },
+    { code: '+1876', label: '+1 876 (Jamaica)' },
+    { code: '+592',  label: '+592 (Guyana)' },
+    { code: '+91',   label: '+91 (India)' },
+    { code: '+other', label: 'Other' }
+  ];
 
   let copyRef = $state(null);
   let barRef = $state(null);
@@ -15,13 +30,28 @@
   let returnDate      = $state('');
   let returnTime      = $state('');
 
+  // "Book this car" (Fleet / FleetCard) writes an id here; match by id, not name,
+  // since the two Honda Vezels share a name but not an id.
+  $effect(() => {
+    const id = $selectedVehicleId;
+    if (id == null) return;
+    const car = fleet.find((c) => c.id === id);
+    if (car) selectedVehicle = car;
+  });
+
   // ── MODALS ──
   let showVehicleModal  = $state(false);
   let showBookingModal  = $state(false);
 
   // ── BOOKING FORM ──
-  let guestName     = $state('');
-  let guestPhone = $state('');
+  let guestName       = $state('');
+  let guestDialCode   = $state('+1868');
+  let guestPhoneLocal = $state('');
+  let guestPhone = $derived(
+    guestDialCode === '+other'
+      ? guestPhoneLocal.trim()
+      : `${guestDialCode} ${guestPhoneLocal}`.trim()
+  );
   let guestAge      = $state('');
   let guestEmail    = $state('');
   let permitFile    = $state(null);
@@ -320,6 +350,7 @@
     </button>
 
   </div>
+  <p class="bb-tz-note">Times shown are {TIMEZONE_LABEL}.</p>
   </div>
 
 </section>
@@ -355,8 +386,13 @@
             <div class="vo-body">
               <div class="vo-category">{car.category}</div>
               <div class="vo-name">{car.name}</div>
-              <div class="vo-specs">{car.year} · {car.transmission} · {car.seats} seats</div>
-              <div class="vo-price">TTD {car.pricePerDay.toLocaleString()} <span>/ day</span></div>
+              <div class="vo-specs">
+                {#if car.year}{car.year} · {/if}{car.transmission} · {car.seats != null ? `${car.seats} seats` : 'Seats: TBC'}
+              </div>
+              <div class="vo-price">
+                TTD {car.pricePerDay.toLocaleString()} <span>/ day</span>
+                <span class="vo-price-usd">(approx. USD {toIndicativeUsd(car.pricePerDay)}/day)</span>
+              </div>
             </div>
             {#if selectedVehicle?.id === car.id}
               <div class="vo-check">✓</div>
@@ -400,7 +436,7 @@
               <div>
                 <div class="sv-category">{selectedVehicle.category}</div>
                 <div class="sv-title">{selectedVehicle.name}</div>
-                <div class="sv-year">{selectedVehicle.year} · {selectedVehicle.transmission}</div>
+                <div class="sv-year">{#if selectedVehicle.year}{selectedVehicle.year} · {/if}{selectedVehicle.transmission}</div>
               </div>
             </div>
 
@@ -423,13 +459,19 @@
               </div>
             </div>
 
+            <p class="summary-tz">All times shown are {TIMEZONE_LABEL}.</p>
+
             <div class="summary-total">
               <span class="total-label">Estimated Total</span>
-              <span class="total-price">TTD {totalPrice.toLocaleString()}</span>
+              <span class="total-price">
+                TTD {totalPrice.toLocaleString()}
+                <span class="total-price-usd">(approx. USD {toIndicativeUsd(totalPrice)})</span>
+              </span>
             </div>
 
             <p class="summary-note">
               * This is an estimate. Final pricing will be confirmed by our team before any charge is made.
+              USD figures are indicative only, not a live exchange rate.
             </p>
           </div>
 
@@ -443,7 +485,19 @@
 
             <div class="bform-field">
               <label for="b-phone">Phone Number *</label>
-              <input id="b-phone" type="tel" placeholder="(868) 000-0000" bind:value={guestPhone} />
+              <div class="phone-field">
+                <select id="b-phone-code" class="phone-code" bind:value={guestDialCode} aria-label="Country code">
+                  {#each DIAL_CODES as dc}
+                    <option value={dc.code}>{dc.label}</option>
+                  {/each}
+                </select>
+                <input
+                  id="b-phone"
+                  type="tel"
+                  placeholder={guestDialCode === '+other' ? '+33 6 12 34 56 78' : '000-0000'}
+                  bind:value={guestPhoneLocal}
+                />
+              </div>
             </div>
 
             <div class="bform-row">
@@ -666,6 +720,13 @@
     display: flex;
     align-items: stretch;
     overflow: hidden;
+  }
+
+  .bb-tz-note {
+    text-align: center;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.55);
+    margin: 0.6rem 0 0;
   }
 
   .bb-label {
@@ -901,6 +962,14 @@
     color: var(--muted);
     font-weight: 400;
   }
+  .vo-price-usd {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-weight: 400;
+    opacity: 0.8;
+  }
 
   .vo-check {
     position: absolute;
@@ -1029,6 +1098,22 @@
     font-family: var(--font-display);
     font-size: 1.6rem;
     color: var(--gold);
+    text-align: right;
+    display: block;
+  }
+
+  .total-price-usd {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.68rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .summary-tz {
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin: 0.5rem 0 0;
   }
 
   .summary-note {
@@ -1086,6 +1171,25 @@
     transition: border-color 0.2s;
   }
   .bform-field input:focus { border-color: var(--gold); }
+
+  .phone-field {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0.5rem;
+  }
+
+  .phone-code {
+    background: #191919;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    padding: 0.65rem 0.5rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .phone-code:focus { border-color: var(--gold); }
 
   .permit-upload {
     display: flex;
