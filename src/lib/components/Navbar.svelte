@@ -1,6 +1,7 @@
 <!-- src/lib/components/Navbar.svelte -->
 <script>
   import { onMount } from 'svelte';
+  import { page } from '$app/stores';
 
   let scrolled = $state(false);
 
@@ -12,9 +13,13 @@
     return () => window.removeEventListener('scroll', handleScroll);
   });
 
+  // On the homepage these are in-page anchors; from a sub-page, "/#id" navigates home first.
   function scrollToBooking(e) {
-    e.preventDefault();
-    document.getElementById('booking-bar')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const bar = document.getElementById('booking-bar');
+    if (bar) {
+      e.preventDefault();
+      bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 </script>
 
@@ -25,20 +30,15 @@
   </a>
 
   <ul class="nav-links">
-    <li><a href="#home" class="active">Home</a></li>
-    <li><a href="#fleet">Our Fleet</a></li>
-    <!-- TODO: route to a real page once Airport & Visitor rentals content is ready -->
-    <li><a href="/airport-visitor-rentals">Airport &amp; Visitors</a></li>
-    <!-- TODO: route to a real page once Corporate rentals content is ready -->
-    <li><a href="/corporate-rentals">Corporate</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="/#home" class:active={$page.url.pathname === '/'}>Home</a></li>
+    <li><a href="/#fleet">Our Fleet</a></li>
+    <li><a href="/airport-visitor-rentals" class:active={$page.url.pathname === '/airport-visitor-rentals'}>Airport &amp; Visitors</a></li>
+    <li><a href="/corporate-rentals" class:active={$page.url.pathname === '/corporate-rentals'}>Corporate</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#contact">Contact</a></li>
   </ul>
 
-  <a href="#booking-bar" class="nav-cta" onclick={scrollToBooking}>
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-    </svg>
+  <a href="/#booking-bar" class="nav-cta" onclick={scrollToBooking}>
     Book Now
   </a>
 </nav>

@@ -55,20 +55,19 @@
     <div class="footer-col">
       <div class="footer-col-title">Navigation</div>
       <ul class="footer-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#fleet">Our Fleet</a></li>
-        <li><a href="#about">About MGC</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="/#home">Home</a></li>
+        <li><a href="/#fleet">Our Fleet</a></li>
+        <li><a href="/#about">About MGC</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
     </div>
 
     <div class="footer-col">
       <div class="footer-col-title">Services</div>
       <ul class="footer-links">
-        <li><a href="#fleet">Daily Rental</a></li>
-        <li><a href="#fleet">Weekly Rental</a></li>
-        <li><a href="#fleet">Long-Term Lease</a></li>
-        <li><a href="#fleet">Chauffeur Services</a></li>
+        <li><a href="/#fleet">Daily Rental</a></li>
+        <li><a href="/#fleet">Weekly Rental</a></li>
+        <li><a href="/#fleet">Long-Term Lease</a></li>
       </ul>
     </div>
 
@@ -83,14 +82,14 @@
           </div>
           <div class="contact-text">1 (868) 396-1127</div>
         </a>
-        <a href="mailto:info@mgcrentals.tt" class="contact-item">
+        <a href="mailto:reservations.tt@mgcmobility.com" class="contact-item">
           <div class="contact-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
               <polyline points="22,6 12,13 2,6"/>
             </svg>
           </div>
-          <div class="contact-text">info@mgcrentals.tt</div>
+          <div class="contact-text">reservations.tt@mgcmobility.com</div>
         </a>
         <div class="contact-item">
           <div class="contact-icon">
