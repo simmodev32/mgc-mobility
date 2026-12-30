@@ -4,7 +4,7 @@
   import { fleet } from '$lib/data/fleet.js';
   import DatePicker from '$lib/components/DatePicker.svelte';
   import TimePicker from '$lib/components/TimePicker.svelte';
-  import { selectedVehicleId } from '$lib/stores/booking.js';
+  import { selectedVehicleId, requestBookingPanel } from '$lib/stores/booking.js';
   import { toIndicativeUsd, TIMEZONE_LABEL } from '$lib/data/rental-terms.js';
 
   // Common international dial codes for the booking form's country-code field,
@@ -42,6 +42,27 @@
   // ── MODALS ──
   let showVehicleModal  = $state(false);
   let showBookingModal  = $state(false);
+
+  // Mobile/tablet (<=1279px): the inline booking bar is hidden behind a "Book Your
+  // Rental" trigger and opens as a modal instead. Desktop ignores this entirely —
+  // the inline bar there is always visible, CSS-gated at >=1280px.
+  let showBookingPanelModal = $state(false);
+
+  function openBookingPanelModal() { showBookingPanelModal = true; }
+  function closeBookingPanelModal() { showBookingPanelModal = false; }
+
+  function handlePanelBackdrop(e) {
+    if (e.target === e.currentTarget) closeBookingPanelModal();
+  }
+
+  // Navbar's "Book Now" and a Fleet card's "Book this car" both flip this store flag
+  // to request the panel open on mobile/tablet; consume it once and reset.
+  $effect(() => {
+    if ($requestBookingPanel) {
+      showBookingPanelModal = true;
+      requestBookingPanel.set(false);
+    }
+  });
 
   // ── BOOKING FORM ──
   let guestName       = $state('');
@@ -268,10 +289,25 @@
   </div>
 
   <!-- ══════════════════════════════════════════ -->
-  <!-- BOOKING BAR — docked inside the hero         -->
+  <!-- BOOKING BAR — inline on desktop; on mobile/tablet it's hidden   -->
+  <!-- behind the "Book Your Rental" trigger below and opens as a modal -->
   <!-- ══════════════════════════════════════════ -->
-  <div class="booking-bar-dock">
+  <div
+    class="booking-bar-dock"
+    class:bb-panel-modal={showBookingPanelModal}
+    onclick={showBookingPanelModal ? handlePanelBackdrop : undefined}
+    role={showBookingPanelModal ? 'dialog' : undefined}
+    aria-modal={showBookingPanelModal ? 'true' : undefined}
+  >
   <div class="booking-bar" bind:this={barRef} id="booking-bar">
+
+    {#if showBookingPanelModal}
+      <button type="button" class="bb-panel-close" onclick={closeBookingPanelModal} aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    {/if}
 
     <div class="bb-label on-gold">
       <span class="bb-label-icon">
@@ -352,6 +388,19 @@
   </div>
   <p class="bb-tz-note">Times shown are {TIMEZONE_LABEL}.</p>
   </div>
+
+  <!-- Mobile/tablet only (CSS-gated, >=1280px hides this): opens the card above as a modal -->
+  <button type="button" class="bb-trigger" onclick={openBookingPanelModal}>
+    <span class="bb-trigger-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+        <path d="M3 16a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+        <circle cx="7.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="16.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+    </span>
+    Book Your Rental
+  </button>
 
 </section>
 
@@ -1398,6 +1447,79 @@
     }
   }
 
+  /* Mobile/tablet (<=1279px): the inline card is hidden behind a "Book Your Rental"
+     trigger and only appears as a centred modal when opened. Desktop (>=1280px)
+     never sees any of this — the inline bar there is unconditional, untouched. */
+  @media (max-width: 1279px) {
+    .booking-bar-dock { display: none; }
+
+    .booking-bar-dock.bb-panel-modal {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.6rem;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      padding: 1.25rem;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+    }
+
+    .bb-panel-modal .booking-bar {
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .bb-panel-close {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      z-index: 2;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10,10,10,0.08);
+      border: none;
+      border-radius: 50%;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .bb-panel-close:hover { background: rgba(10,10,10,0.16); }
+
+    .bb-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: min(100% - 48px, 1200px);
+      margin: 0 auto 28px;
+      height: 56px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 60px rgba(10,10,10,0.35);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .bb-trigger:hover { background: var(--gold-dim); }
+    .bb-trigger-icon { display: flex; }
+  }
+
+  @media (min-width: 1280px) {
+    .bb-trigger { display: none; }
+  }
+
   /* Tablet: keep date/time trigger text from wrapping inside the narrower pickup/return columns */
   @media (max-width: 1279px) {
     .bb-group-inputs :global(.dp-value),
@@ -1636,6 +1758,29 @@
     .sv-thumb { width: 100%; height: 140px; }
 
     .booking-success { padding: 2.5rem 1.25rem; }
+
+    /* Confirmation screen was overflowing horizontally on phones: the phone-code
+       <select> sits in a plain `1fr 1.2fr` grid track, and a plain `1fr` is really
+       `minmax(auto, 1fr)` — its track can be inflated past its share by the
+       select's own content (the current option's text, e.g. "+1 868 (Trinidad &
+       Tobago)"). That inflation cascades up through every ancestor grid/flex
+       container, since they all default to `min-width: auto` too, so the whole
+       sheet ended up wider than the viewport with no visible side padding and a
+       horizontal scrollbar. Clamping every level to `minmax(0, ...)` / `min-width: 0`
+       stops any one element from pushing the sheet wider than its own box. */
+    .booking-sheet { overflow-x: hidden; }
+    .booking-body,
+    .booking-summary,
+    .booking-form,
+    .bform-field,
+    .bform-row { min-width: 0; }
+
+    .phone-field {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      min-width: 0;
+    }
+    .phone-code,
+    .bform-field input { min-width: 0; }
   }
 
   /* Extra-narrow phones — keep the Privacy/Comfort/Reliability row from clipping */

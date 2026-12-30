@@ -2,6 +2,7 @@
 <script>
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
+  import { requestBookingPanel } from '$lib/stores/booking.js';
 
   let scrolled = $state(false);
   let mobileOpen = $state(false);
@@ -45,6 +46,12 @@
     const bar = document.getElementById('booking-bar');
     if (bar) {
       e.preventDefault();
+      // Mobile/tablet (<=1279px): the bar is hidden inline behind a trigger and
+      // only opens as a modal — scrolling to it would scroll to a hidden element.
+      if (window.innerWidth <= 1279) {
+        requestBookingPanel.set(true);
+        return;
+      }
       bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }

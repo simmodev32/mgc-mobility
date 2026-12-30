@@ -3,7 +3,7 @@
      on the airport-visitor-rentals / corporate-rentals pages. -->
 <script>
   import { goto } from '$app/navigation';
-  import { selectedVehicleId } from '$lib/stores/booking.js';
+  import { selectedVehicleId, requestBookingPanel } from '$lib/stores/booking.js';
   import { toIndicativeUsd } from '$lib/data/rental-terms.js';
 
   let { car } = $props();
@@ -13,6 +13,12 @@
 
     const bar = document.getElementById('booking-bar');
     if (bar) {
+      // Mobile/tablet (<=1279px): the bar is hidden inline behind a trigger and
+      // only opens as a modal — scrolling to it would scroll to a hidden element.
+      if (window.innerWidth <= 1279) {
+        requestBookingPanel.set(true);
+        return;
+      }
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       bar.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
     } else {
