@@ -282,7 +282,7 @@
           <circle cx="16.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
         </svg>
       </span>
-      <span class="bb-label-text">Book Your<br>Rental</span>
+      <span class="bb-label-text"><span class="bb-label-word">Book Your</span> <span class="bb-label-word">Rental</span></span>
     </div>
 
     <!-- Vehicle -->
@@ -303,10 +303,10 @@
       </span>
     </button>
 
-    <div class="bb-divider"></div>
+    <div class="bb-divider bb-divider-1"></div>
 
     <!-- Pick-up -->
-    <div class="bb-field bb-group">
+    <div class="bb-field bb-group bb-pickup">
       <span class="bb-field-label">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -320,10 +320,10 @@
       </div>
     </div>
 
-    <div class="bb-divider"></div>
+    <div class="bb-divider bb-divider-2"></div>
 
     <!-- Return -->
-    <div class="bb-field bb-group">
+    <div class="bb-field bb-group bb-return">
       <span class="bb-field-label">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
@@ -750,6 +750,8 @@
     color: var(--black);
     white-space: nowrap;
   }
+
+  .bb-label-word { display: block; }
 
   .bb-field {
     display: flex;
@@ -1328,39 +1330,88 @@
 
   /* ══ RESPONSIVE ══ */
 
-  /* Tablet — booking bar wraps */
-  @media (max-width: 1024px) {
+  /* Tablet — compact single-row header, 2x2 field grid */
+  @media (max-width: 1279px) {
     .hero-content {
-      padding: calc(72px + 2rem) 5vw 3rem;
+      padding: calc(72px + 2rem) 5vw 3.5rem;
     }
 
     .hero-copy { max-width: 100%; }
     .hero-sub { max-width: 100%; }
 
-    .booking-bar-dock { padding: 0 16px 28px; }
+    .booking-bar-dock {
+      padding: 0 0 28px;
+    }
 
     .booking-bar {
-      flex-wrap: wrap;
+      --gutter: 24px;
+      width: min(100% - 2 * var(--gutter), 1200px);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      grid-template-areas:
+        "label   label     label"
+        "vehicle vehicle   vehicle"
+        "pickup  divider   return"
+        "cta     cta       cta";
     }
 
     .bb-label {
+      grid-area: label;
       width: 100%;
-      padding: 1rem 1.5rem;
+      padding: 14px 20px;
+      box-sizing: border-box;
     }
 
-    .bb-vehicle { width: 100%; }
+    .bb-label-text { white-space: nowrap; }
+    .bb-label-word { display: inline; }
 
-    .bb-group {
-      width: 50%;
+    .bb-vehicle { grid-area: vehicle; width: 100%; }
+
+    .bb-pickup { grid-area: pickup; }
+    .bb-return { grid-area: return; }
+
+    .bb-field-value {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .bb-divider { display: none; }
+    .bb-divider-1 { display: none; }
+    .bb-divider-2 {
+      grid-area: divider;
+      width: 1px;
+      margin: 0.75rem 0;
+    }
 
     .bb-cta {
+      grid-area: cta;
       width: 100%;
-      padding: 1.1rem;
+      height: 52px;
+      padding: 0 1.5rem;
     }
+    .bb-cta:disabled {
+      opacity: 1;
+      background: rgba(253,184,20,0.45);
+      color: rgba(10,10,10,0.7);
+      cursor: not-allowed;
+    }
+  }
 
+  /* Tablet: keep date/time trigger text from wrapping inside the narrower pickup/return columns */
+  @media (max-width: 1279px) {
+    .bb-group-inputs :global(.dp-value),
+    .bb-group-inputs :global(.dp-placeholder),
+    .bb-group-inputs :global(.tp-value),
+    .bb-group-inputs :global(.tp-placeholder) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  /* Vehicle/booking modal reflow — unchanged boundary (not part of the booking-bar tablet fix) */
+  @media (max-width: 1024px) {
     .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
 
     .booking-body { grid-template-columns: 1fr; }
@@ -1372,8 +1423,36 @@
     .booking-form { padding-right: 2rem; }
   }
 
-  /* Phone — 480px and below */
-  @media (max-width: 480px) {
+  /* ════════════════════════════════════════════════════════════
+     Phone — 600px and below.
+     Root cause of the pre-fix overlap/clipping bug on real phones
+     (e.g. 390px): the booking-bar's inner "date | time" pair inside
+     each Pick-up/Return group was (and above 600px still is) a plain
+     flex row — DatePicker's `.dp-trigger` / TimePicker's `.tp-trigger`
+     size themselves via `width: 100%` with no `min-width: 0`, so the
+     browser will never shrink either trigger below its own
+     min-content (its nowrap label + value text). `.bb-group-inputs`
+     also has no `flex-wrap`, so once a Pick-up/Return column got
+     narrower than both triggers' combined min-content width — which
+     happens anywhere from ~600px down to the narrowest phones — the
+     row simply overflowed instead of reflowing. `.booking-bar` has
+     `overflow: hidden`, so that overflow was clipped rather than
+     scrollable: the last element in DOM order (Return → Time) got cut
+     off past the card's right edge, and because neither the trigger's
+     own label/value spans nor this file had `overflow:hidden` +
+     `text-overflow:ellipsis` guards on them, adjacent labels/values
+     rendered edge-to-edge or visually on top of one another
+     ("TIMEDATE", "SeleSelect") once their boxes ran out of room. The
+     previous phone-specific fix only ever applied at `max-width:
+     480px`, so the broken flex-row behaviour was still live for the
+     481–600px band, and even below 480px nothing had touched the
+     inner date/time row — only the outer Vehicle/Pick-up/Return
+     stacking was fixed, not this nested pair.
+     Fix: give `.bb-group-inputs` a deterministic 2-column CSS Grid
+     (not flex) at this breakpoint, and explicitly set `min-width: 0`
+     + ellipsis on the trigger label/value text so the grid tracks
+     can never be forced wider than the card. ════════════════════ */
+  @media (max-width: 600px) {
     .hero-content {
       padding: calc(72px + 1.5rem) 1.25rem 2rem;
       gap: 2rem;
@@ -1389,11 +1468,132 @@
     .hero-values { gap: 1rem; }
     .hv-label { font-size: 0.78rem; }
 
-    .booking-bar-dock { padding: 0 16px 20px; }
+    /* ── Card: equal 16px gutters ── */
+    .booking-bar-dock { padding: 0 0 32px; }
 
-    .bb-group { width: 100%; }
+    .booking-bar {
+      width: calc(100% - 32px);
+      max-width: calc(100% - 32px);
+      margin-inline: auto;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "label"
+        "vehicle"
+        "divider1"
+        "pickup"
+        "divider2"
+        "return"
+        "cta";
+    }
 
-    .bb-group-inputs { flex-direction: row; }
+    /* ── Gold header: one compact row ── */
+    .bb-label {
+      grid-area: label;
+      width: 100%;
+      min-height: 0;
+      height: auto;
+      padding: 12px 16px;
+      box-sizing: border-box;
+    }
+    .bb-label-text { white-space: nowrap; }
+    .bb-label-word { display: inline; }
+
+    /* ── Fields: full tap targets, stacked with dividers between groups ── */
+    .bb-vehicle {
+      grid-area: vehicle;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 16px;
+      box-sizing: border-box;
+    }
+
+    .bb-pickup { grid-area: pickup; }
+    .bb-return { grid-area: return; }
+    .bb-pickup,
+    .bb-return {
+      width: 100%;
+      padding: 12px 16px;
+      box-sizing: border-box;
+    }
+
+    .bb-field-label,
+    .bb-field-value {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bb-field-value { font-size: 16px; }
+
+    /* Horizontal dividers between Vehicle/Pick-up/Return — not the vertical
+       tablet divider between Pick-up and Return, since groups stack here. */
+    .bb-divider-1 { grid-area: divider1; }
+    .bb-divider-2 { grid-area: divider2; }
+    .bb-divider-1,
+    .bb-divider-2 {
+      display: block;
+      width: 100%;
+      height: 1px;
+      margin: 0;
+    }
+
+    /* Date | Time as a real 2-column grid, not a shrink-fighting flex row */
+    .bb-group-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      margin: 0.5rem 0 0;
+      min-width: 0;
+    }
+    .bb-inner-divider { height: auto; }
+
+    .bb-group-inputs :global(.dp-trigger),
+    .bb-group-inputs :global(.tp-trigger) {
+      width: 100%;
+      min-width: 0;
+      min-height: 56px;
+      padding: 10px 12px;
+      box-sizing: border-box;
+    }
+    .bb-group-inputs :global(.dp-label),
+    .bb-group-inputs :global(.tp-label),
+    .bb-group-inputs :global(.dp-value),
+    .bb-group-inputs :global(.dp-placeholder),
+    .bb-group-inputs :global(.tp-value),
+    .bb-group-inputs :global(.tp-placeholder) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bb-group-inputs :global(.dp-value),
+    .bb-group-inputs :global(.dp-placeholder),
+    .bb-group-inputs :global(.tp-value),
+    .bb-group-inputs :global(.tp-placeholder) {
+      font-size: 16px;
+    }
+
+    /* ── Book Now: full width, 52px, bottom of the card ── */
+    .bb-cta {
+      grid-area: cta;
+      width: 100%;
+      height: 52px;
+      padding: 0 1.5rem;
+    }
+    .bb-cta:disabled {
+      opacity: 1;
+      background: rgba(253,184,20,0.5);
+      color: rgba(10,10,10,0.7);
+      cursor: not-allowed;
+    }
+
+    /* ── tz note: clear of Safari's bottom toolbar ── */
+    .bb-tz-note {
+      font-size: 0.78rem;
+      margin: 0.6rem 0 0.5rem;
+    }
 
     /* Modals slide up from bottom on phone */
     .modal-backdrop {
@@ -1436,5 +1636,11 @@
     .sv-thumb { width: 100%; height: 140px; }
 
     .booking-success { padding: 2.5rem 1.25rem; }
+  }
+
+  /* Extra-narrow phones — keep the Privacy/Comfort/Reliability row from clipping */
+  @media (max-width: 400px) {
+    .hv-icon { width: 28px; height: 28px; }
+    .hero-values { gap: 0.8rem; }
   }
 </style>
