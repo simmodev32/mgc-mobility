@@ -284,6 +284,19 @@
           <span class="hv-label">Reliability</span>
         </div>
       </div>
+
+      <!-- Mobile/tablet only (CSS-gated, >=1280px hides this): opens the booking card below as a modal -->
+      <button type="button" class="bb-trigger" onclick={openBookingPanelModal}>
+        <span class="bb-trigger-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
+            <path d="M3 16a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
+            <circle cx="7.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="16.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </span>
+        Book Your Rental
+      </button>
     </div>
 
   </div>
@@ -388,19 +401,6 @@
   </div>
   <p class="bb-tz-note">Times shown are {TIMEZONE_LABEL}.</p>
   </div>
-
-  <!-- Mobile/tablet only (CSS-gated, >=1280px hides this): opens the card above as a modal -->
-  <button type="button" class="bb-trigger" onclick={openBookingPanelModal}>
-    <span class="bb-trigger-icon">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11"/>
-        <path d="M3 16a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
-        <circle cx="7.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="16.5" cy="16" r="1.2" fill="currentColor" stroke="none"/>
-      </svg>
-    </span>
-    Book Your Rental
-  </button>
 
 </section>
 
@@ -1382,6 +1382,7 @@
   /* Tablet — compact single-row header, 2x2 field grid */
   @media (max-width: 1279px) {
     .hero-content {
+      align-items: flex-end;
       padding: calc(72px + 2rem) 5vw 3.5rem;
     }
 
@@ -1497,8 +1498,8 @@
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      width: min(100% - 48px, 1200px);
-      margin: 0 auto 28px;
+      width: 100%;
+      margin-top: 2rem;
       height: 56px;
       background: var(--gold);
       color: var(--black);
@@ -1508,7 +1509,7 @@
       text-transform: uppercase;
       border: none;
       border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(10,10,10,0.35);
+      box-shadow: 0 16px 40px rgba(10,10,10,0.35);
       cursor: pointer;
       transition: background 0.2s;
     }
