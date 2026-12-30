@@ -8,7 +8,7 @@ export const MIN_AGE = 25;
 
 export const MIN_LICENCE_YEARS = 3;
 
-export const DEPOSIT_TTD = 2000;
+export const DEPOSIT_TTD = 1200;
 
 // Confirmed with MGC: deposit is handed back the same day, at vehicle return,
 // once the vehicle is inspected and found undamaged.

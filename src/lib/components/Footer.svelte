@@ -7,6 +7,33 @@
   gsap.registerPlugin(ScrollTrigger);
 
   let footerRef = $state(null);
+  let showEmailModal = $state(false);
+  let copied = $state(false);
+
+  const EMAIL = 'reservations.tt@mgcmobility.com';
+
+  function openEmailModal(e) {
+    e.preventDefault();
+    copied = false;
+    showEmailModal = true;
+  }
+
+  function closeEmailModal() {
+    showEmailModal = false;
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  function onModalKeydown(e) {
+    if (e.key === 'Escape') closeEmailModal();
+  }
 
   onMount(() => {
     gsap.fromTo(footerRef,
@@ -82,14 +109,14 @@
           </div>
           <div class="contact-text">1 (868) 396-1127</div>
         </a>
-        <a href="mailto:reservations.tt@mgcmobility.com" class="contact-item">
+        <a href="mailto:{EMAIL}" class="contact-item" onclick={openEmailModal}>
           <div class="contact-icon">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
               <polyline points="22,6 12,13 2,6"/>
             </svg>
           </div>
-          <div class="contact-text">reservations.tt@mgcmobility.com</div>
+          <div class="contact-text">{EMAIL}</div>
         </a>
         <div class="contact-item">
           <div class="contact-icon">
@@ -124,6 +151,40 @@
   </div>
 
 </footer>
+
+{#if showEmailModal}
+  <div class="email-modal-overlay" role="presentation" onclick={closeEmailModal} onkeydown={onModalKeydown}>
+    <div
+      class="email-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="email-modal-title"
+      onclick={(e) => e.stopPropagation()}
+    >
+      <button type="button" class="email-modal-close" aria-label="Close" onclick={closeEmailModal}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="email-modal-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </div>
+      <div id="email-modal-title" class="email-modal-title">Email Us</div>
+      <p class="email-modal-text">{EMAIL}</p>
+      <div class="email-modal-actions">
+        <button type="button" class="email-modal-btn email-modal-btn-primary" onclick={copyEmail}>
+          {copied ? 'Copied!' : 'Copy Email'}
+        </button>
+        <a href="mailto:{EMAIL}" class="email-modal-btn email-modal-btn-secondary" onclick={closeEmailModal}>
+          Open Mail App
+        </a>
+      </div>
+    </div>
+  </div>
+{/if}
 
 <style>
   footer {
@@ -285,5 +346,104 @@
   }
   }
 
-  
+  /* ── EMAIL MODAL ── */
+  .email-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1.5rem;
+  }
+
+  .email-modal {
+    position: relative;
+    background: #0c0c0c;
+    border: 1px solid rgba(253,184,20,0.2);
+    border-radius: 8px;
+    padding: 2.2rem 2rem;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .email-modal-close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    padding: 0.25rem;
+    transition: color 0.2s;
+  }
+  .email-modal-close:hover { color: var(--gold); }
+
+  .email-modal-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
+    background: rgba(253,184,20,0.08);
+    border: 1px solid rgba(253,184,20,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+  }
+
+  .email-modal-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    color: #ffffff;
+    margin-bottom: 0.6rem;
+  }
+
+  .email-modal-text {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    word-break: break-word;
+  }
+
+  .email-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .email-modal-btn {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .email-modal-btn-primary {
+    background: var(--gold);
+    color: #050505;
+  }
+  .email-modal-btn-primary:hover { background: var(--gold-dim, var(--gold)); }
+
+  .email-modal-btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border-color: rgba(253,184,20,0.25);
+  }
+  .email-modal-btn-secondary:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
 </style>

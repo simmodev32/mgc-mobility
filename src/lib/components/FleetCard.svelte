@@ -27,7 +27,7 @@
     <img src={car.image} alt={car.name} class="car-image" />
   </div>
   <div class="car-body">
-    <div class="car-name">{car.name}</div>
+    <div class="car-name">{car.name}{#if car.color} <span class="car-color">({car.color})</span>{/if}</div>
     <div class="car-meta">
       {#if car.year}{car.year} · {/if}TTD {car.pricePerDay.toLocaleString()}<span>/day</span>
       <span class="car-meta-usd">(approx. USD {toIndicativeUsd(car.pricePerDay)}/day)</span>
@@ -140,6 +140,7 @@
     margin-bottom: 1.2rem;
   }
   .car-meta span { color: var(--gold-dim); }
+  .car-color { color: var(--ink-muted); font-weight: 400; }
   .car-meta-usd {
     display: block;
     font-size: 0.7rem;
