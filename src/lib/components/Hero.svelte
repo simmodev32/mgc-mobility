@@ -1383,7 +1383,7 @@
   @media (max-width: 1279px) {
     .hero-content {
       align-items: flex-end;
-      padding: calc(72px + 2rem) 5vw 3.5rem;
+      padding: calc(72px + 2rem) 5vw 5rem;
     }
 
     .hero-copy { max-width: 100%; }
@@ -1577,7 +1577,7 @@
      can never be forced wider than the card. ════════════════════ */
   @media (max-width: 600px) {
     .hero-content {
-      padding: calc(72px + 1.5rem) 1.25rem 2rem;
+      padding: calc(72px + 1.5rem) 1.25rem 3.5rem;
       gap: 2rem;
     }
 
